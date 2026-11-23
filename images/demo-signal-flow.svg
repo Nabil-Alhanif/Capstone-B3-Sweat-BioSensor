@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">How the ESP32 potentiometer-to-LED demo works</title>
+  <desc id="desc">A system infographic tracing potentiometer voltage through ESP32 analog input, enable gating, and PWM LED output, with a browser dashboard polling the state endpoint.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f4f7f4"/><stop offset="1" stop-color="#e8f0ed"/></linearGradient>
+    <linearGradient id="teal" x2="1"><stop stop-color="#1ab88e"/><stop offset="1" stop-color="#55d6b1"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1e4941" flood-opacity=".11"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#6d9289"/></marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#21b88e"/></marker>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <text x="100" y="95" fill="#1b5e4d" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="750" letter-spacing="3">SYSTEM OVERVIEW  /  ESP32 TEST 01</text>
+  <text x="100" y="157" fill="#142923" font-family="Inter,Arial,sans-serif" font-size="43" font-weight="750">From knob to light — and back to the browser.</text>
+  <text x="100" y="196" fill="#62736e" font-family="Inter,Arial,sans-serif" font-size="19">The control loop turns a 12-bit analog reading into an 8-bit PWM output.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="100" y="282" width="300" height="275" rx="22" fill="#fff"/>
+    <rect x="454" y="282" width="330" height="275" rx="22" fill="#fff"/>
+    <rect x="838" y="282" width="300" height="275" rx="22" fill="#fff"/>
+    <rect x="1192" y="282" width="308" height="275" rx="22" fill="#fff"/>
+  </g>
+  <!-- Potentiometer -->
+  <g font-family="Inter,Arial,sans-serif">
+    <circle cx="144" cy="330" r="19" fill="#e5f6f0"/><text x="144" y="337" text-anchor="middle" fill="#188564" font-size="18" font-weight="750">1</text>
+    <text x="176" y="336" fill="#6c807a" font-size="13" font-weight="700" letter-spacing="1.4">INPUT</text>
+    <text x="132" y="388" fill="#182c27" font-size="23" font-weight="700">Potentiometer</text>
+    <text x="132" y="420" fill="#657570" font-size="16">Knob sets the input voltage</text>
+    <circle cx="250" cy="483" r="39" fill="#e9f1ee" stroke="#9eb5ae" stroke-width="2"/>
+    <circle cx="250" cy="483" r="26" fill="#fff" stroke="#78948b" stroke-width="2"/>
+    <path d="M250 483 273 467" stroke="#20b88c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M202 483a48 48 0 0 1 90-24" fill="none" stroke="#bfd2cb" stroke-width="3" stroke-linecap="round"/>
+    <text x="132" y="535" fill="#4c675f" font-size="14" font-weight="650">Wiper → GPIO35</text>
+
+    <!-- ADC / microcontroller -->
+    <circle cx="498" cy="330" r="19" fill="#e5f6f0"/><text x="498" y="337" text-anchor="middle" fill="#188564" font-size="18" font-weight="750">2</text>
+    <text x="530" y="336" fill="#6c807a" font-size="13" font-weight="700" letter-spacing="1.4">READ</text>
+    <text x="486" y="388" fill="#182c27" font-size="23" font-weight="700">ESP32 · ADC</text>
+    <text x="486" y="420" fill="#657570" font-size="16">Samples input on GPIO35</text>
+    <rect x="486" y="447" width="265" height="56" rx="12" fill="#eef5f2"/>
+    <text x="619" y="482" text-anchor="middle" fill="#206552" font-size="22" font-weight="750">0 … 4095</text>
+    <text x="486" y="535" fill="#4c675f" font-size="14" font-weight="650">12-bit analog value</text>
+
+    <!-- Gate and map -->
+    <circle cx="882" cy="330" r="19" fill="#e5f6f0"/><text x="882" y="337" text-anchor="middle" fill="#188564" font-size="18" font-weight="750">3</text>
+    <text x="914" y="336" fill="#6c807a" font-size="13" font-weight="700" letter-spacing="1.4">SCALE + GATE</text>
+    <text x="870" y="388" fill="#182c27" font-size="23" font-weight="700">Enable × map</text>
+    <text x="870" y="420" fill="#657570" font-size="16">Checkbox decides if LED is on</text>
+    <rect x="870" y="447" width="236" height="56" rx="12" fill="#eef5f2"/>
+    <text x="988" y="482" text-anchor="middle" fill="#206552" font-size="18" font-weight="750">0–4095 → 0–255</text>
+    <text x="870" y="535" fill="#4c675f" font-size="14" font-weight="650">Disabled = brightness 0</text>
+
+    <!-- LED -->
+    <circle cx="1236" cy="330" r="19" fill="#e5f6f0"/><text x="1236" y="337" text-anchor="middle" fill="#188564" font-size="18" font-weight="750">4</text>
+    <text x="1268" y="336" fill="#6c807a" font-size="13" font-weight="700" letter-spacing="1.4">OUTPUT</text>
+    <text x="1224" y="388" fill="#182c27" font-size="23" font-weight="700">LED · PWM</text>
+    <text x="1224" y="420" fill="#657570" font-size="16">Brightness driven on GPIO25</text>
+    <rect x="1224" y="447" width="240" height="56" rx="12" fill="#e9f8f3"/>
+    <path d="M1247 477h42l12-18 18 36 15-18h28" fill="none" stroke="#20b88c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="1438" y="482" text-anchor="end" fill="#206552" font-size="16" font-weight="750">0–255</text>
+    <text x="1224" y="535" fill="#4c675f" font-size="14" font-weight="650">8-bit duty level</text>
+  </g>
+
+  <!-- Main signal arrows -->
+  <path d="M401 417h43" stroke="#21b88e" stroke-width="4" marker-end="url(#arrowTeal)"/>
+  <path d="M785 417h43" stroke="#21b88e" stroke-width="4" marker-end="url(#arrowTeal)"/>
+  <path d="M1139 417h43" stroke="#21b88e" stroke-width="4" marker-end="url(#arrowTeal)"/>
+  <text x="422" y="399" fill="#659188" font-family="Inter,Arial,sans-serif" font-size="12" text-anchor="middle">VOLTAGE</text>
+  <text x="806" y="399" fill="#659188" font-family="Inter,Arial,sans-serif" font-size="12" text-anchor="middle">ADC VALUE</text>
+  <text x="1160" y="399" fill="#659188" font-family="Inter,Arial,sans-serif" font-size="12" text-anchor="middle">PWM</text>
+
+  <!-- Browser feedback loop -->
+  <rect x="100" y="626" width="1400" height="252" rx="24" fill="#172932"/>
+  <g font-family="Inter,Arial,sans-serif">
+    <text x="142" y="680" fill="#67dbb5" font-size="13" font-weight="750" letter-spacing="2">BROWSER CONTROL + LIVE FEEDBACK</text>
+    <text x="142" y="727" fill="#f5faf8" font-size="25" font-weight="700">The page sends a control command, then keeps the display in sync.</text>
+    <rect x="142" y="758" width="302" height="74" rx="13" fill="#233a43"/>
+    <text x="164" y="785" fill="#91aaa5" font-size="12" font-weight="700" letter-spacing="1">USER TO DEVICE</text>
+    <text x="164" y="813" fill="#e4f2ee" font-size="16" font-weight="650">GET /led?enabled=1</text>
+    <path d="M454 795h60" stroke="#49cfa5" stroke-width="3" marker-end="url(#arrowTeal)"/>
+    <rect x="526" y="758" width="330" height="74" rx="13" fill="#233a43"/>
+    <text x="548" y="785" fill="#91aaa5" font-size="12" font-weight="700" letter-spacing="1">ESP32 TO PAGE</text>
+    <text x="548" y="813" fill="#e4f2ee" font-size="16" font-weight="650">GET /state → JSON</text>
+    <path d="M866 795h60" stroke="#49cfa5" stroke-width="3" marker-end="url(#arrowTeal)"/>
+    <rect x="938" y="758" width="514" height="74" rx="13" fill="#233a43"/>
+    <text x="962" y="785" fill="#91aaa5" font-size="12" font-weight="700" letter-spacing="1">LIVE DASHBOARD</text>
+    <text x="962" y="813" fill="#e4f2ee" font-size="16" font-weight="650">enabled · pot · brightness  /  refresh: 500 ms</text>
+    <text x="1452" y="698" text-anchor="end" fill="#94aaa6" font-size="14">Wi-Fi access point + local web server</text>
+  </g>
+  <text x="100" y="937" fill="#61746e" font-family="Inter,Arial,sans-serif" font-size="15">Example from the video: 1086 / 4095 maps to a PWM brightness of 67 / 255.</text>
+</svg>

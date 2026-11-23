@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">ESP32 demo wiring reference</title>
+  <desc id="desc">A simplified recommended bench wiring diagram for a potentiometer on GPIO35 and an LED with a current-limiting resistor on GPIO25.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f3f7f5"/><stop offset="1" stop-color="#e5eeea"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="15" stdDeviation="18" flood-color="#1e4941" flood-opacity=".12"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#54776c"/></marker>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <text x="100" y="95" fill="#1b5e4d" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="750" letter-spacing="3">BENCH SETUP  /  GPIO REFERENCE</text>
+  <text x="100" y="157" fill="#142923" font-family="Inter,Arial,sans-serif" font-size="43" font-weight="750">Three connections. One responsive LED demo.</text>
+  <text x="100" y="196" fill="#62736e" font-family="Inter,Arial,sans-serif" font-size="19">Recommended signal wiring for the ESP32 test shown in the video.</text>
+
+  <rect x="100" y="246" width="1400" height="610" rx="26" fill="#fff" filter="url(#shadow)"/>
+  <!-- Breadboard field -->
+  <rect x="142" y="285" width="1316" height="532" rx="20" fill="#f7faf8" stroke="#e0e9e5"/>
+  <g fill="#d6e0dc">
+    <circle cx="184" cy="326" r="4"/><circle cx="184" cy="776" r="4"/><circle cx="1416" cy="326" r="4"/><circle cx="1416" cy="776" r="4"/>
+  </g>
+  <!-- Device board -->
+  <rect x="700" y="357" width="300" height="390" rx="24" fill="#203039"/>
+  <rect x="745" y="384" width="210" height="90" rx="10" fill="#34474e"/>
+  <path d="M766 410h168M766 430h168M766 450h168" stroke="#52666b" stroke-width="3"/>
+  <rect x="780" y="517" width="140" height="150" rx="14" fill="#18252b" stroke="#607177" stroke-width="2"/>
+  <text x="850" y="566" text-anchor="middle" fill="#eff7f4" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="750">ESP32</text>
+  <text x="850" y="594" text-anchor="middle" fill="#a5b8b2" font-family="Inter,Arial,sans-serif" font-size="15">Wi-Fi + web server</text>
+  <text x="850" y="621" text-anchor="middle" fill="#7c918b" font-family="Inter,Arial,sans-serif" font-size="13">DEV BOARD</text>
+  <rect x="682" y="524" width="18" height="28" rx="4" fill="#62777b"/><rect x="682" y="581" width="18" height="28" rx="4" fill="#62777b"/>
+  <rect x="1000" y="524" width="18" height="28" rx="4" fill="#62777b"/><rect x="1000" y="581" width="18" height="28" rx="4" fill="#62777b"/>
+
+  <!-- Potentiometer and terminals -->
+  <text x="250" y="359" fill="#1e3831" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">POTENTIOMETER</text>
+  <text x="250" y="389" fill="#71817b" font-family="Inter,Arial,sans-serif" font-size="15">Input voltage → GPIO35 (ADC1)</text>
+  <circle cx="370" cy="556" r="72" fill="#e4eeea" stroke="#a9beb5" stroke-width="3"/>
+  <circle cx="370" cy="556" r="51" fill="#fff" stroke="#829b91" stroke-width="3"/>
+  <path d="M370 556 411 526" stroke="#21b88e" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="370" cy="556" r="7" fill="#607b70"/>
+  <path d="M294 556h-62v134h378V538h72" fill="none" stroke="#d0a74c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M370 628v152h664V728" fill="none" stroke="#25b98f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M446 556h179v39h57" fill="none" stroke="#5285d4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="446" cy="556" r="7" fill="#5285d4"/>
+  <circle cx="370" cy="628" r="7" fill="#25b98f"/>
+  <circle cx="294" cy="556" r="7" fill="#d0a74c"/>
+
+  <!-- Labels on board pins -->
+  <rect x="622" y="468" width="122" height="38" rx="19" fill="#eaf0fb"/><text x="683" y="493" text-anchor="middle" fill="#436fb7" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700">3V3</text>
+  <rect x="480" y="610" width="132" height="38" rx="19" fill="#e3f7f0"/><text x="546" y="635" text-anchor="middle" fill="#188c68" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700">GPIO35</text>
+  <rect x="1040" y="480" width="134" height="38" rx="19" fill="#fff0ed"/><text x="1107" y="505" text-anchor="middle" fill="#c95b49" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700">GPIO25</text>
+  <rect x="960" y="555" width="84" height="38" rx="19" fill="#f0f2f1"/><text x="1002" y="580" text-anchor="middle" fill="#596d66" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700">GND</text>
+
+  <!-- LED branch: GPIO25 -> resistor -> LED -> ground -->
+  <text x="1138" y="359" fill="#1e3831" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">LED OUTPUT</text>
+  <text x="1138" y="389" fill="#71817b" font-family="Inter,Arial,sans-serif" font-size="15">PWM brightness ← GPIO25</text>
+  <path d="M1018 538h148v98h49" fill="none" stroke="#e47762" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1215 636h44" fill="none" stroke="#e47762" stroke-width="5"/>
+  <!-- resistor zigzag -->
+  <path d="M1259 636l10-12 14 24 14-24 14 24 14-24 14 24 12-12" fill="none" stroke="#d49d4b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M1337 636h42" stroke="#e47762" stroke-width="5"/>
+  <!-- LED symbol -->
+  <path d="M1380 636v-25m0 25v25" stroke="#e47762" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1380 611 1415 630 1380 649Z" fill="#56d698" stroke="#1d986d" stroke-width="3"/>
+  <path d="M1415 608v44" stroke="#1d986d" stroke-width="4"/>
+  <path d="M1399 593l13-13m-7 0 7 0 0 7M1417 598l13-13m-7 0 7 0 0 7" fill="none" stroke="#65b5e4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1415 652v76h-381v-133h-16" fill="none" stroke="#71827d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1197" y="682" width="225" height="34" rx="17" fill="#fff6e7"/><text x="1309" y="704" text-anchor="middle" fill="#98702e" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700">220–330 Ω SERIES RESISTOR</text>
+  <text x="1404" y="691" fill="#647871" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700">LED</text>
+
+  <!-- Notes / legend -->
+  <rect x="100" y="886" width="1400" height="64" rx="16" fill="#e1eee8"/>
+  <text x="132" y="925" fill="#245447" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700">Keep the potentiometer output within 0–3.3 V.</text>
+  <g font-family="Inter,Arial,sans-serif" font-size="13" font-weight="650">
+    <circle cx="635" cy="920" r="6" fill="#d0a74c"/><text x="649" y="925" fill="#61746d">3.3 V</text>
+    <circle cx="722" cy="920" r="6" fill="#5285d4"/><text x="736" y="925" fill="#61746d">wiper</text>
+    <circle cx="809" cy="920" r="6" fill="#25b98f"/><text x="823" y="925" fill="#61746d">ground</text>
+  </g>
+  <text x="1466" y="925" text-anchor="end" fill="#55746a" font-family="Inter,Arial,sans-serif" font-size="15">GPIO35 = ADC input  ·  GPIO25 = PWM LED output</text>
+</svg>

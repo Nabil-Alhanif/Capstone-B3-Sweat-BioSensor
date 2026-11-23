@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Sweat BioSensor live dashboard demo</title>
+  <desc id="desc">A recreated browser dashboard showing the LED enabled, a potentiometer reading of 1086 out of 4095, and LED brightness of 67 out of 255.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f2f6f5"/><stop offset="1" stop-color="#e7eeec"/></linearGradient>
+    <linearGradient id="accent" x2="1"><stop stop-color="#29d3a1"/><stop offset="1" stop-color="#4cdbc3"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#19312d" flood-opacity=".14"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1450" cy="80" r="220" fill="#d5eee7" opacity=".45"/>
+  <circle cx="90" cy="930" r="210" fill="#d9e9e5" opacity=".55"/>
+  <text x="112" y="107" fill="#1c3733" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3">CAPSTONE GROUP B3  /  BENCH DEMO 01</text>
+  <text x="112" y="166" fill="#142923" font-family="Inter,Arial,sans-serif" font-size="42" font-weight="750">A live readout, controlled by a turn of the knob.</text>
+  <text x="112" y="205" fill="#61716e" font-family="Inter,Arial,sans-serif" font-size="20">ESP32 web server · potentiometer input · PWM LED output</text>
+
+  <g>
+    <rect x="112" y="256" width="1376" height="646" rx="24" fill="#fff"/>
+    <path d="M136 256h1328a24 24 0 0 1 24 24v52H112v-52a24 24 0 0 1 24-24Z" fill="#f7f9f8"/>
+    <circle cx="150" cy="294" r="7" fill="#f1796a"/><circle cx="176" cy="294" r="7" fill="#efc063"/><circle cx="202" cy="294" r="7" fill="#54c99a"/>
+    <rect x="494" y="277" width="612" height="34" rx="17" fill="#e9eeec"/>
+    <circle cx="516" cy="294" r="5" fill="#4dbd91"/>
+    <text x="535" y="300" fill="#64736e" font-family="Inter,Arial,sans-serif" font-size="14">192.168.4.1  /  Sweat BioSensor</text>
+    <rect x="112" y="332" width="1376" height="570" rx="0" fill="#14212b"/>
+    <path d="M112 878h1376v0a24 24 0 0 1-24 24H136a24 24 0 0 1-24-24Z" fill="#101a24"/>
+  </g>
+
+  <g font-family="Inter,Arial,sans-serif">
+    <text x="168" y="407" fill="#f1f7f5" font-size="31" font-weight="700">Sweat BioSensor</text>
+    <text x="168" y="441" fill="#94a8a5" font-size="16">LIVE DEVICE READOUT</text>
+    <rect x="1223" y="377" width="211" height="42" rx="21" fill="#173a34" stroke="#286b59"/>
+    <circle cx="1248" cy="398" r="6" fill="#3de0aa" filter="url(#glow)"/>
+    <text x="1265" y="404" fill="#76e8bd" font-size="14" font-weight="700" letter-spacing="1">DEVICE ONLINE</text>
+
+    <rect x="168" y="476" width="1264" height="100" rx="16" fill="#202f3b" stroke="#354651"/>
+    <rect x="192" y="502" width="48" height="48" rx="13" fill="#153c34"/>
+    <path d="M207 526h18m-9-9v18" stroke="#51deb0" stroke-width="3" stroke-linecap="round"/>
+    <text x="262" y="518" fill="#f0f6f4" font-size="19" font-weight="650">LED output</text>
+    <text x="262" y="546" fill="#9aadaa" font-size="15">Toggle output on or off</text>
+    <rect x="1320" y="508" width="76" height="38" rx="19" fill="#20bd8a"/>
+    <circle cx="1377" cy="527" r="15" fill="#f7fffc"/>
+    <text x="1279" y="532" fill="#75e7bc" font-size="13" font-weight="700" text-anchor="end">ON</text>
+
+    <rect x="168" y="604" width="610" height="230" rx="18" fill="#202f3b" stroke="#354651"/>
+    <rect x="800" y="604" width="632" height="230" rx="18" fill="#202f3b" stroke="#354651"/>
+    <text x="204" y="651" fill="#a8bab7" font-size="15" font-weight="650" letter-spacing="1">POTENTIOMETER INPUT</text>
+    <text x="204" y="733" fill="#f3f8f6" font-size="58" font-weight="750">1086<tspan fill="#7d918d" font-size="25" font-weight="500"> / 4095</tspan></text>
+    <rect x="204" y="771" width="530" height="10" rx="5" fill="#3a4a54"/>
+    <rect x="204" y="771" width="141" height="10" rx="5" fill="url(#accent)"/>
+    <text x="204" y="812" fill="#7f9691" font-size="14">12-bit ADC reading · GPIO35</text>
+
+    <text x="836" y="651" fill="#a8bab7" font-size="15" font-weight="650" letter-spacing="1">LED BRIGHTNESS</text>
+    <text x="836" y="733" fill="#f3f8f6" font-size="58" font-weight="750">67<tspan fill="#7d918d" font-size="25" font-weight="500"> / 255</tspan></text>
+    <rect x="836" y="771" width="560" height="10" rx="5" fill="#3a4a54"/>
+    <rect x="836" y="771" width="147" height="10" rx="5" fill="url(#accent)"/>
+    <text x="836" y="812" fill="#7f9691" font-size="14">8-bit PWM output · GPIO25</text>
+    <text x="168" y="872" fill="#70827f" font-size="13">DEMO STATE RECREATED FROM THE VIDEO  ·  Dashboard polls live state every 500 ms</text>
+  </g>
+</svg>
